@@ -14,6 +14,7 @@
 # W URL należy uzupełnić parametry: latitude, longitude oraz searched_date
 
 from utils import pobierz_dane_z_api, czy_pada, przywitanie, zapisz_do_pliku, sprawdz_plik
+from datetime import date, timedelta
 
 if __name__ == "__main__":
 
@@ -24,6 +25,12 @@ if __name__ == "__main__":
 
     # pobierz datę od użytkownika
     data = input("Podaj datę w formacie YYYY-MM-DD: ")
+
+    # jeśli uzytkownik nic nie wpisze i nacisnie enter aplikacja za datę przyjmie następny dzien
+    if data == "":
+        jutro = date.today() + timedelta(days=1)
+        data = jutro.strftime("%Y-%m-%d")
+        print(f"Nie podałeś daty. Przyjmuję za datę dzień jutrzejszy: {data}")
 
     # sprawdź czy plik z danymi istnieje, czy ma zawartość, czy była już podawana taka data
     if sprawdz_plik(sciezka_do_pliku, data):
